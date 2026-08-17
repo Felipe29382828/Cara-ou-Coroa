@@ -1,166 +1,1134 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-
-<title>Galego - Cara ou Coroa</title>
+<title>Ascend You</title>
 
 <style>
 *{
-  box-sizing:border-box;
-  font-family:Arial,sans-serif;
+    box-sizing:border-box;
+    -webkit-tap-highlight-color:transparent;
+}
+
+:root{
+    --bg:#080808;
+    --panel:#111111;
+    --panel2:#171717;
+    --border:#292929;
+    --text:#f5f5f5;
+    --muted:#8d8d8d;
+    --accent:#f2f2f2;
+    --gold:#d5b15c;
+    --blue:#4d8dff;
+    --danger:#e05252;
+}
+
+body.light{
+    --bg:#f3f3f3;
+    --panel:#ffffff;
+    --panel2:#eeeeee;
+    --border:#d8d8d8;
+    --text:#111111;
+    --muted:#686868;
+    --accent:#111111;
 }
 
 body{
-  margin:0;
-  min-height:100vh;
-  background:#121212;
-  color:white;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  text-align:center;
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:Arial,Helvetica,sans-serif;
+    min-height:100vh;
+}
+
+button,input,select{
+    font:inherit;
+}
+
+button{
+    cursor:pointer;
 }
 
 .app{
-  width:100%;
-  max-width:450px;
-  padding:25px;
+    max-width:560px;
+    margin:auto;
+    min-height:100vh;
+    padding-bottom:100px;
 }
 
-h1{
-  font-size:32px;
-  margin-bottom:35px;
+/* HEADER */
+
+header{
+    height:72px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 20px;
+    border-bottom:1px solid var(--border);
 }
 
-.moeda{
-  width:190px;
-  height:190px;
-  margin:0 auto 35px;
-  border-radius:50%;
-  background:#f5c542;
-  border:9px solid #d99d00;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:25px;
-  font-weight:bold;
-  color:#222;
-  box-shadow:0 8px 25px #000;
+.logo{
+    font-size:21px;
+    font-weight:800;
+    letter-spacing:-.7px;
 }
 
-.girar{
-  width:100%;
-  padding:18px;
-  border:0;
-  border-radius:14px;
-  background:#1976d2;
-  color:white;
-  font-size:22px;
-  font-weight:bold;
+.logo span{
+    color:var(--muted);
+    font-weight:400;
 }
 
-.ajude{
-  width:100%;
-  padding:14px;
-  margin-top:15px;
-  border:0;
-  border-radius:14px;
-  background:#333;
-  color:white;
-  font-size:17px;
+.iconBtn{
+    width:42px;
+    height:42px;
+    border:1px solid var(--border);
+    background:var(--panel);
+    color:var(--text);
+    border-radius:12px;
+    font-size:19px;
 }
 
-.resultado{
-  height:40px;
-  font-size:25px;
-  font-weight:bold;
-  margin-bottom:15px;
+/* MAIN */
+
+main{
+    padding:20px;
 }
 
-.girando{
-  animation:girar 1s;
+.page{
+    display:none;
 }
 
-@keyframes girar{
-  from{
-    transform:rotateY(0deg);
-  }
-  to{
-    transform:rotateY(1080deg);
-  }
+.page.active{
+    display:block;
+}
+
+.hero{
+    margin-top:8px;
+    margin-bottom:24px;
+}
+
+.small{
+    color:var(--muted);
+    font-size:13px;
+}
+
+.level{
+    font-size:43px;
+    font-weight:800;
+    margin:7px 0 3px;
+    letter-spacing:-2px;
+}
+
+.rank{
+    color:var(--muted);
+    font-size:14px;
+}
+
+.xpBox{
+    margin-top:18px;
+}
+
+.xpTop{
+    display:flex;
+    justify-content:space-between;
+    font-size:12px;
+    color:var(--muted);
+    margin-bottom:7px;
+}
+
+.progress{
+    height:7px;
+    background:var(--panel2);
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.progressBar{
+    height:100%;
+    background:var(--text);
+    width:0%;
+    transition:.35s;
+}
+
+/* STREAK */
+
+.streakCard{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:17px;
+    margin-bottom:18px;
+}
+
+.streakHeader{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.streakNumber{
+    font-size:29px;
+    font-weight:800;
+}
+
+.streakGoal{
+    color:var(--muted);
+    font-size:12px;
+}
+
+.week{
+    display:flex;
+    justify-content:space-between;
+    margin-top:17px;
+}
+
+.day{
+    width:34px;
+    height:34px;
+    border:1px solid var(--border);
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:10px;
+    color:var(--muted);
+}
+
+.day.done{
+    background:var(--text);
+    color:var(--bg);
+    border-color:var(--text);
+}
+
+.day.today{
+    border-color:var(--text);
+    color:var(--text);
+}
+
+/* TASKS */
+
+.sectionTitle{
+    font-size:13px;
+    color:var(--muted);
+    text-transform:uppercase;
+    letter-spacing:1px;
+    margin:25px 0 10px;
+}
+
+.task{
+    display:flex;
+    align-items:center;
+    gap:13px;
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:15px;
+    padding:15px;
+    margin-bottom:9px;
+    transition:.2s;
+}
+
+.task.completed{
+    opacity:.62;
+}
+
+.check{
+    flex:none;
+    width:25px;
+    height:25px;
+    border:1px solid #555;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:var(--bg);
+}
+
+.task.completed .check{
+    background:var(--text);
+    border-color:var(--text);
+}
+
+.taskName{
+    flex:1;
+    font-size:15px;
+}
+
+.task.completed .taskName{
+    text-decoration:line-through;
+}
+
+.taskInfo{
+    font-size:11px;
+    color:var(--muted);
+    margin-top:4px;
+}
+
+.xpValue{
+    color:var(--gold);
+    font-size:12px;
+    font-weight:bold;
+}
+
+.empty{
+    border:1px dashed var(--border);
+    border-radius:15px;
+    padding:25px;
+    color:var(--muted);
+    text-align:center;
+}
+
+/* FAB */
+
+.fab{
+    position:fixed;
+    bottom:24px;
+    left:50%;
+    transform:translateX(-50%);
+    width:calc(100% - 40px);
+    max-width:520px;
+    height:57px;
+    background:var(--text);
+    color:var(--bg);
+    border:0;
+    border-radius:15px;
+    font-weight:800;
+    font-size:15px;
+}
+
+/* MODAL */
+
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.75);
+    display:none;
+    align-items:flex-end;
+    z-index:20;
+}
+
+.modal.show{
+    display:flex;
+}
+
+.sheet{
+    width:100%;
+    max-width:560px;
+    margin:auto;
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:22px 22px 0 0;
+    padding:23px;
+    max-height:90vh;
+    overflow:auto;
+}
+
+.sheet h2{
+    margin-top:0;
+}
+
+label{
+    display:block;
+    color:var(--muted);
+    font-size:12px;
+    margin:17px 0 7px;
+}
+
+input[type="text"],
+input[type="number"],
+select{
+    width:100%;
+    height:48px;
+    background:var(--panel2);
+    border:1px solid var(--border);
+    border-radius:12px;
+    color:var(--text);
+    padding:0 13px;
+    outline:none;
+}
+
+.days{
+    display:grid;
+    grid-template-columns:repeat(7,1fr);
+    gap:6px;
+}
+
+.dayBtn{
+    height:39px;
+    border:1px solid var(--border);
+    background:var(--panel2);
+    color:var(--muted);
+    border-radius:10px;
+    font-size:11px;
+}
+
+.dayBtn.selected{
+    background:var(--text);
+    color:var(--bg);
+    border-color:var(--text);
+}
+
+.primary{
+    width:100%;
+    height:50px;
+    border:0;
+    border-radius:12px;
+    background:var(--text);
+    color:var(--bg);
+    font-weight:800;
+    margin-top:20px;
+}
+
+.secondary{
+    width:100%;
+    height:46px;
+    border:1px solid var(--border);
+    border-radius:12px;
+    background:transparent;
+    color:var(--text);
+    margin-top:9px;
+}
+
+.close{
+    margin-bottom:4px;
+}
+
+/* SETTINGS */
+
+.settingsGroup{
+    border:1px solid var(--border);
+    background:var(--panel);
+    border-radius:17px;
+    overflow:hidden;
+    margin-bottom:13px;
+}
+
+.settingItem{
+    min-height:58px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:14px 16px;
+    border-bottom:1px solid var(--border);
+}
+
+.settingItem:last-child{
+    border-bottom:0;
+}
+
+.settingText strong{
+    display:block;
+    font-size:14px;
+}
+
+.settingText span{
+    display:block;
+    color:var(--muted);
+    font-size:11px;
+    margin-top:4px;
+}
+
+.arrow{
+    color:var(--muted);
+}
+
+.danger{
+    color:var(--danger);
+}
+
+/* TIPS */
+
+.tipCard{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:16px;
+    margin-bottom:9px;
+    overflow:hidden;
+}
+
+.tipHead{
+    padding:17px;
+    font-weight:bold;
+    display:flex;
+    justify-content:space-between;
+}
+
+.tipBody{
+    display:none;
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.6;
+    padding:0 17px 17px;
+}
+
+.tipCard.open .tipBody{
+    display:block;
+}
+
+/* AGENDA */
+
+.agendaNav{
+    display:flex;
+    gap:7px;
+    overflow-x:auto;
+    padding-bottom:8px;
+}
+
+.dateBtn{
+    flex:0 0 auto;
+    border:1px solid var(--border);
+    background:var(--panel);
+    color:var(--muted);
+    padding:10px 13px;
+    border-radius:11px;
+}
+
+.dateBtn.active{
+    background:var(--text);
+    color:var(--bg);
+}
+
+.agendaTask{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:14px;
+    border:1px solid var(--border);
+    border-radius:13px;
+    background:var(--panel);
+    margin-top:8px;
+}
+
+.agendaTask.completed{
+    border-color:var(--blue);
+}
+
+.blueDot{
+    width:8px;
+    height:8px;
+    background:var(--blue);
+    border-radius:50%;
+}
+
+/* ACHIEVEMENT */
+
+.achievement{
+    border:1px solid var(--border);
+    background:var(--panel);
+    border-radius:16px;
+    padding:17px;
+    margin-top:20px;
+    animation:fade .4s;
+}
+
+@keyframes fade{
+    from{opacity:0;transform:translateY(8px)}
+    to{opacity:1;transform:none}
+}
+
+/* ONBOARDING */
+
+#onboarding{
+    position:fixed;
+    inset:0;
+    background:var(--bg);
+    z-index:100;
+    display:none;
+    overflow:auto;
+}
+
+.onboardInner{
+    max-width:560px;
+    min-height:100%;
+    margin:auto;
+    padding:45px 25px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+.brandBig{
+    font-size:42px;
+    font-weight:900;
+    letter-spacing:-3px;
+    margin-bottom:10px;
+}
+
+.languageGrid{
+    display:grid;
+    gap:8px;
+    margin-top:15px;
+}
+
+.langChoice{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    height:58px;
+    border:1px solid var(--border);
+    background:var(--panel);
+    color:var(--text);
+    border-radius:13px;
+    padding:0 15px;
+    text-align:left;
+}
+
+.langChoice.selected{
+    border-color:var(--text);
+}
+
+.flag{
+    font-size:22px;
+}
+
+.goalGrid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:8px;
+    margin-top:12px;
+}
+
+.goalChoice{
+    height:65px;
+    border:1px solid var(--border);
+    background:var(--panel);
+    color:var(--text);
+    border-radius:13px;
+}
+
+.goalChoice.selected{
+    background:var(--text);
+    color:var(--bg);
+}
+
+.explanation{
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.6;
+    margin-top:18px;
+}
+
+/* TOAST */
+
+.toast{
+    position:fixed;
+    left:50%;
+    bottom:92px;
+    transform:translateX(-50%) translateY(15px);
+    background:var(--text);
+    color:var(--bg);
+    padding:12px 16px;
+    border-radius:12px;
+    font-size:12px;
+    opacity:0;
+    pointer-events:none;
+    transition:.25s;
+    z-index:50;
+    max-width:90%;
+    text-align:center;
+}
+
+.toast.show{
+    opacity:1;
+    transform:translateX(-50%) translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:400px){
+    main{padding:16px}
+    header{padding:0 16px}
+    .goalGrid{grid-template-columns:1fr}
 }
 </style>
 </head>
 
 <body>
 
-<div class="app">
+<!-- ONBOARDING -->
+<div id="onboarding">
+<div class="onboardInner">
 
-  
+<div class="brandBig">ASCEND YOU</div>
+<div class="small" id="welcomeText">
+Construa sua rotina. Suba de nível.
+</div>
 
-  <div class="moeda" id="moeda">
-    🪙
-  </div>
+<div id="stepLanguage">
 
-  <div class="resultado" id="resultado"></div>
+<div class="sectionTitle">Idioma</div>
 
-  <button class="girar" onclick="girarMoeda()">
-    GIRAR
-  </button>
+<div class="languageGrid">
 
-  <button class="ajude" onclick="ajudar()">
-    ❤️ AJUDE-NOS
-  </button>
+<button class="langChoice selected" data-lang="pt">
+<span class="flag">🇧🇷</span>
+<span>Português</span>
+</button>
+
+<button class="langChoice" data-lang="en">
+<span class="flag">🇺🇸</span>
+<span>English</span>
+</button>
+
+<button class="langChoice" data-lang="es">
+<span class="flag">🇪🇸</span>
+<span>Español</span>
+</button>
 
 </div>
 
+<button class="primary" onclick="nextOnboarding()">Continuar</button>
+
+</div>
+
+<div id="stepGoal" style="display:none">
+
+<div class="sectionTitle" data-i18n="streakGoalTitle">
+Meta de ofensiva
+</div>
+
+<div class="goalGrid">
+
+<button class="goalChoice" data-goal="7">7 dias</button>
+<button class="goalChoice" data-goal="15">15 dias</button>
+<button class="goalChoice" data-goal="30">30 dias</button>
+
+</div>
+
+<div class="explanation" id="goalExplanation"></div>
+
+<button class="primary" onclick="finishOnboarding()">
+Começar
+</button>
+
+</div>
+
+</div>
+</div>
+
+
+<header>
+<div class="logo">ASCEND <span>YOU</span></div>
+<button class="iconBtn" onclick="showPage('settings')">☰</button>
+</header>
+
+<main>
+
+<!-- HOME -->
+<section class="page active" id="home">
+
+<div class="hero">
+<div class="small" data-i18n="yourProgress">SEU PROGRESSO</div>
+<div class="level" id="levelText">Nível 1</div>
+<div class="rank" id="rankText">Iniciante</div>
+
+<div class="xpBox">
+<div class="xpTop">
+<span id="xpText">0 XP</span>
+<span id="nextXpText">100 XP</span>
+</div>
+<div class="progress">
+<div class="progressBar" id="xpBar"></div>
+</div>
+</div>
+</div>
+
+<div class="streakCard">
+
+<div class="streakHeader">
+<div>
+<div class="small" data-i18n="streak">OFENSIVA</div>
+<div class="streakNumber">
+<span id="streakNumber">0</span>
+</div>
+</div>
+
+<div class="streakGoal" id="goalText">
+Meta: 7 dias
+</div>
+</div>
+
+<div class="week" id="week"></div>
+
+</div>
+
+<div class="sectionTitle" data-i18n="today">HOJE</div>
+
+<div id="taskList"></div>
+
+<div id="achievementArea"></div>
+
+</section>
+
+
+<!-- AGENDA -->
+<section class="page" id="agenda">
+
+<div class="hero">
+<div class="small" data-i18n="agenda">AGENDA</div>
+<div class="level" style="font-size:30px" data-i18n="yourWeek">
+Sua semana
+</div>
+</div>
+
+<div class="agendaNav" id="agendaNav"></div>
+
+<div id="agendaContent"></div>
+
+</section>
+
+
+<!-- TIPS -->
+<section class="page" id="tips">
+
+<div class="hero">
+<div class="small" data-i18n="tips">DICAS</div>
+<div class="level" style="font-size:30px" data-i18n="discipline">
+Disciplina
+</div>
+</div>
+
+<div id="tipsList"></div>
+
+</section>
+
+
+<!-- SETTINGS -->
+<section class="page" id="settings">
+
+<div class="hero">
+<div class="small" data-i18n="settings">CONFIGURAÇÕES</div>
+<div class="level" style="font-size:30px" data-i18n="settingsTitle">
+Ajustes
+</div>
+</div>
+
+<div class="settingsGroup">
+
+<div class="settingItem" onclick="openLanguageModal()">
+<div class="settingText">
+<strong data-i18n="language">Idioma</strong>
+<span id="currentLanguage">🇧🇷 Português</span>
+</div>
+<div class="arrow">›</div>
+</div>
+
+<div class="settingItem" onclick="toggleTheme()">
+<div class="settingText">
+<strong data-i18n="appearance">Aparência</strong>
+<span id="themeText">Escuro</span>
+</div>
+<div class="arrow">›</div>
+</div>
+
+<div class="settingItem" onclick="showPage('agenda')">
+<div class="settingText">
+<strong data-i18n="agenda">Agenda</strong>
+<span data-i18n="seeWeek">Veja suas tarefas por dia</span>
+</div>
+<div class="arrow">›</div>
+</div>
+
+</div>
+
+
+<div class="settingsGroup">
+
+<div class="settingItem">
+<div class="settingText">
+<strong id="percentTitle">Seu desempenho</strong>
+<span id="percentMessage"></span>
+</div>
+</div>
+
+<div class="settingItem">
+<div class="settingText">
+<strong data-i18n="streakProtection">Meta de ofensiva</strong>
+<span id="settingsGoal"></span>
+</div>
+</div>
+
+</div>
+
+
+<div class="settingsGroup">
+
+<div class="settingItem" onclick="showPage('tips')">
+<div class="settingText">
+<strong data-i18n="tips">Dicas</strong>
+<span data-i18n="disciplineFocus">
+Disciplina, foco e rotina
+</span>
+</div>
+<div class="arrow">›</div>
+</div>
+
+<div class="settingItem" onclick="showCreator()">
+<div class="settingText">
+<strong data-i18n="creator">Sobre o criador</strong>
+<span>Felipe Borges dos Santos</span>
+</div>
+<div class="arrow">›</div>
+</div>
+
+</div>
+
+
+<div class="settingsGroup">
+
+<div class="settingItem" onclick="attemptReset()">
+<div class="settingText">
+<strong class="danger" data-i18n="reset">
+Apagar todo meu progresso
+</strong>
+<span data-i18n="resetDescription">
+Reinicia tarefas, agenda, XP, nível e configurações.
+</span>
+</div>
+<div class="arrow danger">›</div>
+</div>
+
+</div>
+
+</section>
+
+</main>
+
+
+<!-- NAV -->
+
+<nav style="
+position:fixed;
+bottom:0;
+left:0;
+right:0;
+height:67px;
+background:var(--panel);
+border-top:1px solid var(--border);
+display:flex;
+justify-content:center;
+z-index:10;
+">
+
+<div style="
+width:100%;
+max-width:560px;
+display:flex;
+justify-content:space-around;
+align-items:center;
+">
+
+<button class="navBtn" onclick="showPage('home')" data-i18n="home">Início</button>
+<button class="navBtn" onclick="showPage('agenda')" data-i18n="agenda">Agenda</button>
+<button class="navBtn" onclick="showPage('tips')" data-i18n="tips">Dicas</button>
+<button class="navBtn" onclick="showPage('settings')" data-i18n="settings">Ajustes</button>
+
+</div>
+</nav>
+
+
+<button class="fab" onclick="openTaskModal()" data-i18n="newTask">
++ Nova tarefa
+</button>
+
+
+<!-- TASK MODAL -->
+
+<div class="modal" id="taskModal">
+
+<div class="sheet">
+
+<h2 data-i18n="newTaskTitle">Nova tarefa</h2>
+
+<label data-i18n="taskName">Nome da tarefa</label>
+<input id="taskName" type="text" placeholder="Ex.: Treinar 30 minutos">
+
+<label data-i18n="xpAmount">XP da tarefa</label>
+<input id="taskXP" type="number" min="1" max="500" value="50">
+
+<label data-i18n="recurringQuestion">
+Essa tarefa é recorrente?
+</label>
+
+<select id="recurring" onchange="toggleRecurring()">
+<option value="no" data-i18n="no">Não</option>
+<option value="yes" data-i18n="yes">Sim, é recorrente</option>
+</select>
+
+<div id="recurringOptions" style="display:none">
+
+<label data-i18n="daysQuestion">
+Em quais dias?
+</label>
+
+<div class="days">
+<button class="dayBtn" data-day="0">D</button>
+<button class="dayBtn" data-day="1">S</button>
+<button class="dayBtn" data-day="2">T</button>
+<button class="dayBtn" data-day="3">Q</button>
+<button class="dayBtn" data-day="4">Q</button>
+<button class="dayBtn" data-day="5">S</button>
+<button class="dayBtn" data-day="6">S</button>
+</div>
+
+<label data-i18n="compareTime">
+Comparar horário com o dia anterior?
+</label>
+
+<select id="compareTime">
+<option value="yes" data-i18n="yes">Sim</option>
+<option value="no" data-i18n="no">Não</option>
+</select>
+
+</div>
+
+<button class="primary" onclick="createTask()" data-i18n="create">
+Criar tarefa
+</button>
+
+<button class="secondary" onclick="closeModal('taskModal')" data-i18n="cancel">
+Cancelar
+</button>
+
+</div>
+</div>
+
+
+<!-- LANGUAGE MODAL -->
+
+<div class="modal" id="languageModal">
+
+<div class="sheet">
+
+<h2 data-i18n="chooseLanguage">Escolha o idioma</h2>
+
+<button class="langChoice" onclick="changeLanguage('pt')">
+<span class="flag">🇧🇷</span> Português
+</button>
+
+<button class="langChoice" onclick="changeLanguage('en')">
+<span class="flag">🇺🇸</span> English
+</button>
+
+<button class="langChoice" onclick="changeLanguage('es')">
+<span class="flag">🇪🇸</span> Español
+</button>
+
+<button class="secondary" onclick="closeModal('languageModal')" data-i18n="cancel">
+Cancelar
+</button>
+
+</div>
+</div>
+
+
+<div class="toast" id="toast"></div>
+
+
 <script>
 
-let girando = false;
+/* =========================================================
+   ASCEND YOU
+   SISTEMA PRINCIPAL
+========================================================= */
 
-function girarMoeda(){
+const KEY="ascend_you_v3";
 
-  if(girando) return;
+let state={
+    initialized:false,
+    language:"pt",
+    goal:7,
+    streak:0,
+    streakDays:{},
+    xp:0,
+    level:1,
+    tasks:[],
+    achievements:[],
+    theme:"dark",
+    lastDate:"",
+    lastReset:null
+};
 
-  girando = true;
+const translations={
 
-  const moeda = document.getElementById("moeda");
-  const resultado = document.getElementById("resultado");
+pt:{
+yourProgress:"SEU PROGRESSO",
+streak:"OFENSIVA",
+today:"HOJE",
+agenda:"AGENDA",
+yourWeek:"Sua semana",
+tips:"DICAS",
+discipline:"Disciplina",
+settings:"CONFIGURAÇÕES",
+settingsTitle:"Ajustes",
+language:"Idioma",
+appearance:"Aparência",
+seeWeek:"Veja suas tarefas por dia",
+streakProtection:"Meta de ofensiva",
+disciplineFocus:"Disciplina, foco e rotina",
+creator:"Sobre o criador",
+reset:"Apagar todo meu progresso",
+resetDescription:"Reinicia tarefas, agenda, XP, nível e configurações.",
+newTask:"+ Nova tarefa",
+newTaskTitle:"Nova tarefa",
+taskName:"Nome da tarefa",
+xpAmount:"XP da tarefa",
+recurringQuestion:"Essa tarefa é recorrente?",
+no:"Não",
+yes:"Sim",
+daysQuestion:"Em quais dias?",
+compareTime:"Comparar horário com o dia anterior?",
+create:"Criar tarefa",
+cancel:"Cancelar",
+chooseLanguage:"Escolha o idioma",
+streakGoalTitle:"Defina sua meta de ofensiva"
+},
 
-  resultado.innerText = "";
+en:{
+yourProgress:"YOUR PROGRESS",
+streak:"STREAK",
+today:"TODAY",
+agenda:"AGENDA",
+yourWeek:"Your week",
+tips:"TIPS",
+discipline:"Discipline",
+settings:"SETTINGS",
+settingsTitle:"Settings",
+language:"Language",
+appearance:"Appearance",
+seeWeek:"See your tasks by day",
+streakProtection:"Streak goal",
+disciplineFocus:"Discipline, focus and routine",
+creator:"About the creator",
+reset:"Delete all my progress",
+resetDescription:"Resets tasks, agenda, XP, level and settings.",
+newTask:"+ New task",
+newTaskTitle:"New task",
+taskName:"Task name",
+xpAmount:"Task XP",
+recurringQuestion:"Is this task recurring?",
+no:"No",
+yes:"Yes",
+daysQuestion:"Which days?",
+compareTime:"Compare time with the previous day?",
+create:"Create task",
+cancel:"Cancel",
+chooseLanguage:"Choose language",
+streakGoalTitle:"Set your streak goal"
+},
 
-  moeda.classList.remove("girando");
-
-  // Reinicia a animação
-  void moeda.offsetWidth;
-
-  moeda.classList.add("girando");
-
-  setTimeout(function(){
-
-    const resultadoMoeda =
-      Math.random() < 0.5 ? "CARA" : "COROA";
-
-    moeda.innerText = resultadoMoeda;
-    resultado.innerText = resultadoMoeda;
-
-    girando = false;
-
-  },1000);
-}
-
-
-  function ajudar(){
-
-  window.Kodular.setWebViewString("mostrar_anuncio");
-
-  alert("Obrigado por ajudar o Galego! ❤️");
-
-}
-
-</script>
-
-</body>
-</html>
+es:{
+yourProgress:"TU PROGRESO",
+streak:"RACHA",
+today:"HOY",
+agenda:"AGENDA",
+yourWeek:"Tu semana",
+tips:"CONSEJOS",
+discipline:"Disciplina",
+settings:"CONFIGURACIÓN",
+settingsTitle:"Ajustes",
+language:"Idioma",
+appearance:"Apariencia",
+seeWeek:"Mira tus tareas por día",
+streakProtection:"Meta de racha",
+disciplineFocus:"Disciplina, enfoque y rut
